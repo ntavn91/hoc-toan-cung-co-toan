@@ -1,0 +1,998 @@
+@import "tailwindcss";
+
+:root {
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 1rem));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top, 0.5rem));
+}
+
+/* Subtle glow animations for tu tiên theme */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.35);
+  }
+}
+
+.glow-amber {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+/* KaTeX Mathematical Formula Glowing & High Contrast Typography */
+.katex {
+  color: #f8fafc !important;
+  text-shadow: 0 0 8px rgba(56, 189, 248, 0.35), 0 0 16px rgba(251, 191, 36, 0.25);
+  letter-spacing: 0.02em;
+  white-space: nowrap !important;
+  display: inline-block !important;
+  vertical-align: middle;
+  font-size: 1.15em !important;
+}
+
+.katex * {
+  white-space: nowrap !important;
+}
+
+.math-formula-unit {
+  display: inline-block !important;
+  white-space: nowrap !important;
+  vertical-align: middle;
+  max-width: 100%;
+}
+
+.math-display-unit {
+  display: block !important;
+  width: 100%;
+  white-space: nowrap !important;
+  overflow-x: auto;
+}
+
+@media (min-width: 1024px) {
+  .katex {
+    font-size: 1.28em !important;
+  }
+}
+
+@media (min-width: 1536px) {
+  .katex {
+    font-size: 1.45em !important;
+  }
+}
+
+@media (min-width: 2560px) {
+  .katex {
+    font-size: 1.62em !important;
+  }
+}
+
+.katex .frac-line,
+.katex .sqrt-line,
+.katex .overline-line {
+  border-color: #e2e8f0 !important;
+  border-bottom-width: 1.5px !important;
+}
+
+.katex .mord,
+.katex .mbin,
+.katex .mrel,
+.katex .mopen,
+.katex .mclose,
+.katex .mop {
+  color: #f8fafc !important;
+  font-weight: 600;
+}
+
+/* Correct Answer "Seal Break" Glowing Effects (Phá Giải Phong Ấn) */
+@keyframes correctSealGlowCyan {
+  0% {
+    box-shadow: 0 0 0 rgba(34, 211, 238, 0);
+  }
+  35% {
+    box-shadow: 0 0 30px rgba(34, 211, 238, 0.85), inset 0 0 16px rgba(34, 211, 238, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.55), inset 0 0 8px rgba(34, 211, 238, 0.25);
+  }
+}
+
+@keyframes correctSealGlowAmber {
+  0% {
+    box-shadow: 0 0 0 rgba(245, 158, 11, 0);
+  }
+  35% {
+    box-shadow: 0 0 32px rgba(245, 158, 11, 0.9), inset 0 0 18px rgba(251, 191, 36, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.6), inset 0 0 10px rgba(251, 191, 36, 0.3);
+  }
+}
+
+.correct-seal-glow-cyan {
+  animation: correctSealGlowCyan 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.correct-seal-glow-amber {
+  animation: correctSealGlowAmber 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.correct-seal-glow-cyan .katex {
+  text-shadow: 0 0 10px #22d3ee, 0 0 22px #06b6d4, 0 0 35px #0284c7 !important;
+}
+
+.correct-seal-glow-amber .katex {
+  text-shadow: 0 0 10px #fbbf24, 0 0 22px #f59e0b, 0 0 35px #d97706 !important;
+}
+
+/* Animated Milestone Badge Pop for Realm Progress Bar */
+@keyframes milestoneBadgePop {
+  0% {
+    transform: scale(0.92);
+    filter: brightness(1);
+  }
+  45% {
+    transform: scale(1.08);
+    filter: brightness(1.35);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.animate-milestone-pop {
+  animation: milestoneBadgePop 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Dimensional Portal Vortex & Warp Shake */
+@keyframes portalVortexSpin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.08);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes warpShake {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  15% {
+    transform: translate(-3.5px, 2.5px) scale(1.006);
+  }
+  30% {
+    transform: translate(3px, -2px) scale(0.996);
+  }
+  45% {
+    transform: translate(-2.5px, -3px) scale(1.004);
+  }
+  60% {
+    transform: translate(3.5px, 2px) scale(1.008);
+  }
+  75% {
+    transform: translate(-2px, 3px) scale(0.998);
+  }
+  90% {
+    transform: translate(2.5px, -1.5px) scale(1.004);
+  }
+}
+
+
+@keyframes lightningRumble {
+  0%, 91%, 100% {
+    opacity: 0;
+  }
+  92% {
+    opacity: 0.75;
+  }
+  93% {
+    opacity: 0.15;
+  }
+  94% {
+    opacity: 0.95;
+  }
+  96% {
+    opacity: 0.25;
+  }
+  97% {
+    opacity: 0.85;
+  }
+}
+
+.animate-portal-spin {
+  animation: portalVortexSpin 20s linear infinite;
+}
+
+.animate-warp-shake {
+  animation: warpShake 3.5s ease-in-out infinite;
+}
+
+.animate-tribulation-lightning {
+  animation: lightningRumble 7s ease-in-out infinite;
+}
+
+/* ===================================================================== */
+/* CRITICAL STRIKE (CÚ ĐÁNH CHÍ MẠNG) ANIMATIONS FOR RESULT MODAL       */
+/* ===================================================================== */
+
+/* 1. Dramatic Screen / Modal Impact Shake */
+@keyframes critScreenShake {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  15% {
+    transform: translate(-8px, 6px) scale(1.02);
+  }
+  30% {
+    transform: translate(7px, -5px) scale(1.01);
+  }
+  45% {
+    transform: translate(-5px, -4px) scale(1.005);
+  }
+  65% {
+    transform: translate(4px, 3px) scale(1);
+  }
+  85% {
+    transform: translate(-2px, 1px) scale(1);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+.animate-crit-impact-shake {
+  animation: critScreenShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* 2. Character Critical Strike Attack Lunge (Lao tới chém chí mạng) */
+@keyframes critCharacterLunge {
+  0% {
+    transform: translateX(-50px) translateY(15px) scale(0.75) rotate(-14deg);
+    opacity: 0;
+    filter: brightness(2) drop-shadow(0 0 0 rgba(251, 191, 36, 0));
+  }
+  20% {
+    opacity: 1;
+  }
+  35% {
+    /* Impact peak: forward dash, sword thrust */
+    transform: translateX(18px) translateY(-8px) scale(1.22) rotate(6deg);
+    filter: brightness(1.6) drop-shadow(0 0 25px rgba(251, 191, 36, 0.9)) drop-shadow(0 0 45px rgba(245, 158, 11, 0.8));
+  }
+  55% {
+    /* Recoil rebound */
+    transform: translateX(-6px) translateY(2px) scale(1.05) rotate(-3deg);
+    filter: brightness(1.2) drop-shadow(0 0 16px rgba(56, 189, 248, 0.6));
+  }
+  75% {
+    transform: translateX(2px) translateY(-1px) scale(1.02) rotate(1deg);
+  }
+  100% {
+    transform: translateX(0) translateY(0) scale(1) rotate(0deg);
+    opacity: 1;
+    filter: brightness(1) drop-shadow(0 0 12px rgba(245, 158, 11, 0.4));
+  }
+}
+
+.animate-crit-character {
+  animation: critCharacterLunge 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 3. Sword Slash Energy Beam (Vết kiếm quang xé gió chí mạng) */
+@keyframes critSlashCut {
+  0% {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+    opacity: 0;
+    transform: scaleX(0.1) rotate(-35deg);
+  }
+  20% {
+    opacity: 1;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    transform: scaleX(1) scaleY(1.4) rotate(-35deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scaleX(1.1) scaleY(1.6) rotate(-35deg);
+    filter: blur(0px) brightness(2.2);
+  }
+  70% {
+    opacity: 0.85;
+    transform: scaleX(1.15) scaleY(0.9) rotate(-35deg);
+    filter: blur(1px) brightness(1.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.25) scaleY(0.2) rotate(-35deg);
+    filter: blur(3px) brightness(1);
+  }
+}
+
+.animate-crit-slash {
+  animation: critSlashCut 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 4. Critical Strike Badge Explosive Pop */
+@keyframes critBadgePop {
+  0% {
+    transform: scale(0.2) rotate(-15deg);
+    opacity: 0;
+    filter: brightness(2.5);
+  }
+  30% {
+    transform: scale(1.35) rotate(4deg);
+    opacity: 1;
+    filter: brightness(1.7) drop-shadow(0 0 20px rgba(245, 158, 11, 0.9));
+  }
+  55% {
+    transform: scale(0.95) rotate(-2deg);
+  }
+  75% {
+    transform: scale(1.08) rotate(1deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+    filter: brightness(1) drop-shadow(0 0 12px rgba(245, 158, 11, 0.6));
+  }
+}
+
+.animate-crit-badge {
+  animation: critBadgePop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* 5. Floating Critical Damage Numbers Pop */
+@keyframes critDamagePop {
+  0% {
+    transform: translateY(10px) scale(0.7);
+    opacity: 0;
+  }
+  40% {
+    transform: translateY(0px) scale(1.15);
+    opacity: 1;
+    filter: drop-shadow(0 0 16px rgba(251, 191, 36, 1));
+  }
+  70% {
+    transform: translateY(2px) scale(0.98);
+  }
+  100% {
+    transform: translateY(0px) scale(1);
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.75));
+  }
+}
+
+.animate-crit-damage {
+  animation: critDamagePop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 6. Expanding Critical Shockwave Ring */
+@keyframes critShockwave {
+  0% {
+    transform: translate(-50%, -50%) scale(0.1);
+    opacity: 1;
+    border-width: 6px;
+  }
+  50% {
+    opacity: 0.85;
+    border-width: 3px;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+.animate-crit-shockwave {
+  animation: critShockwave 0.8s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+/* 7. Critical Impact Sparks Flying */
+@keyframes critSparkFly1 {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-65px, -55px) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes critSparkFly2 {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(70px, -60px) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes critSparkFly3 {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(60px, 50px) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes critSparkFly4 {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-55px, 60px) scale(0);
+    opacity: 0;
+  }
+}
+
+.animate-crit-spark-1 {
+  animation: critSparkFly1 0.65s ease-out forwards;
+}
+.animate-crit-spark-2 {
+  animation: critSparkFly2 0.7s ease-out forwards;
+}
+.animate-crit-spark-3 {
+  animation: critSparkFly3 0.6s ease-out forwards;
+}
+.animate-crit-spark-4 {
+  animation: critSparkFly4 0.75s ease-out forwards;
+}
+
+/* ===================================================================== */
+/* CHƯƠNG 2: ĐỐN NGỘ ĐẠI ĐẠO (DAO ENLIGHTENMENT) ANIMATIONS             */
+/* ===================================================================== */
+
+/* 0. Short Kinetic Screen-Shake Impact when achieving Đốn Ngộ Đại Đạo */
+@keyframes screenShake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  12% {
+    transform: translate3d(-10px, -6px, 0) rotate(-0.8deg);
+  }
+  26% {
+    transform: translate3d(9px, 7px, 0) rotate(0.8deg);
+  }
+  42% {
+    transform: translate3d(-8px, 5px, 0) rotate(-0.5deg);
+  }
+  58% {
+    transform: translate3d(6px, -4px, 0) rotate(0.4deg);
+  }
+  74% {
+    transform: translate3d(-4px, 2px, 0) rotate(-0.2deg);
+  }
+  88% {
+    transform: translate3d(2px, -1px, 0) rotate(0.1deg);
+  }
+}
+
+.screen-shake {
+  animation: screenShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* 1. Cultivator Sacred Ascension Animation (Tu sĩ đốn ngộ thăng hoa) */
+@keyframes daoAscend {
+  0% {
+    transform: translateY(35px) scale(0.75);
+    opacity: 0;
+    filter: brightness(2.2) drop-shadow(0 0 0 rgba(192, 132, 252, 0));
+  }
+  35% {
+    transform: translateY(-10px) scale(1.22);
+    opacity: 1;
+    filter: brightness(1.7) drop-shadow(0 0 35px rgba(251, 191, 36, 0.95)) drop-shadow(0 0 55px rgba(192, 132, 252, 0.9));
+  }
+  65% {
+    transform: translateY(2px) scale(1.04);
+    filter: brightness(1.2) drop-shadow(0 0 22px rgba(168, 85, 247, 0.7));
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    filter: brightness(1) drop-shadow(0 0 16px rgba(251, 191, 36, 0.5));
+  }
+}
+
+.animate-dao-ascend {
+  animation: daoAscend 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 2. Explosive Dao Enlightenment Badge Pop */
+@keyframes daoBadgePop {
+  0% {
+    transform: scale(0.2) rotate(12deg);
+    opacity: 0;
+    filter: brightness(2.6);
+  }
+  30% {
+    transform: scale(1.35) rotate(-3deg);
+    opacity: 1;
+    filter: brightness(1.75) drop-shadow(0 0 25px rgba(192, 132, 252, 0.95));
+  }
+  55% {
+    transform: scale(0.96) rotate(1deg);
+  }
+  75% {
+    transform: scale(1.06) rotate(0deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+    filter: brightness(1) drop-shadow(0 0 16px rgba(192, 132, 252, 0.7));
+  }
+}
+
+.animate-dao-badge {
+  animation: daoBadgePop 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* 3. Vertical Spiritual Qi Pillar (Linh quang quán đỉnh / Cột sáng phi thăng) */
+@keyframes daoQiPillar {
+  0% {
+    transform: scaleY(0.05);
+    opacity: 0;
+  }
+  30% {
+    transform: scaleY(1.35);
+    opacity: 1;
+    filter: blur(0px) brightness(2.5);
+  }
+  60% {
+    transform: scaleY(1);
+    opacity: 0.85;
+    filter: blur(2px) brightness(1.8);
+  }
+  100% {
+    transform: scaleY(0.1);
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+
+.animate-dao-qi-pillar {
+  animation: daoQiPillar 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 4. Expanding Sacred Lotus Mandala Shockwave (Vòng sen tâm pháp lan tỏa) */
+@keyframes daoLotusShockwave {
+  0% {
+    transform: translate(-50%, -50%) scale(0.1) rotate(0deg);
+    opacity: 1;
+    border-width: 5px;
+  }
+  50% {
+    opacity: 0.85;
+    border-width: 3px;
+    transform: translate(-50%, -50%) scale(1.4) rotate(90deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.6) rotate(180deg);
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+.animate-dao-lotus {
+  animation: daoLotusShockwave 0.85s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+/* 5. Flying Spiritual Lotus Petals / Starlight Sparks */
+@keyframes daoPetal1 {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-75px, -65px) scale(0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+@keyframes daoPetal2 {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(80px, -70px) scale(0) rotate(-180deg);
+    opacity: 0;
+  }
+}
+
+@keyframes daoPetal3 {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(75px, 65px) scale(0) rotate(140deg);
+    opacity: 0;
+  }
+}
+
+@keyframes daoPetal4 {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-70px, 75px) scale(0) rotate(-140deg);
+    opacity: 0;
+  }
+}
+
+.animate-dao-petal-1 {
+  animation: daoPetal1 0.75s ease-out forwards;
+}
+.animate-dao-petal-2 {
+  animation: daoPetal2 0.8s ease-out forwards;
+}
+.animate-dao-petal-3 {
+  animation: daoPetal3 0.7s ease-out forwards;
+}
+.animate-dao-petal-4 {
+  animation: daoPetal4 0.85s ease-out forwards;
+}
+
+/* ===================================================================== */
+/* STAGE 10: THIÊN MÔN ĐỘ KIẾP (HEAVENLY TRIBULATION GATE) OVERLAY       */
+/* ===================================================================== */
+
+/* Pulsating ominous tribulation vignette */
+@keyframes tribulationVignettePulse {
+  0%, 100% {
+    opacity: 0.75;
+    box-shadow: inset 0 0 60px rgba(147, 51, 234, 0.35), inset 0 0 120px rgba(88, 28, 135, 0.5);
+  }
+  50% {
+    opacity: 0.95;
+    box-shadow: inset 0 0 90px rgba(217, 70, 239, 0.55), inset 0 0 160px rgba(107, 33, 168, 0.75), inset 0 0 40px rgba(251, 191, 36, 0.35);
+  }
+}
+
+.animate-tribulation-vignette {
+  animation: tribulationVignettePulse 3.5s ease-in-out infinite;
+}
+
+/* Periodic lightning flash across the entire sky */
+@keyframes lightningSkyFlash {
+  0%, 92%, 100% {
+    opacity: 0;
+  }
+  93% {
+    opacity: 0.85;
+    background-color: rgba(238, 210, 255, 0.45);
+  }
+  94% {
+    opacity: 0.15;
+  }
+  95% {
+    opacity: 0.95;
+    background-color: rgba(255, 255, 255, 0.6);
+  }
+  97% {
+    opacity: 0.2;
+  }
+  98% {
+    opacity: 0.75;
+    background-color: rgba(192, 132, 252, 0.4);
+  }
+}
+
+.animate-lightning-sky-flash {
+  animation: lightningSkyFlash 6.5s ease-in-out infinite;
+}
+
+/* Crackling lightning bolt shimmer */
+@keyframes lightningBoltShimmer {
+  0%, 100% {
+    opacity: 0.2;
+    filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.4));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 25px rgba(251, 191, 36, 0.9)) drop-shadow(0 0 45px rgba(192, 132, 252, 0.8));
+  }
+}
+
+.animate-tribulation-bolt {
+  animation: lightningBoltShimmer 2s ease-in-out infinite;
+}
+
+/* Floating tribulation rune drifting upward */
+@keyframes tribulationRuneFloat {
+  0% {
+    transform: translateY(15px) rotate(0deg) scale(0.9);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-8px) rotate(8deg) scale(1.05);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-25px) rotate(-5deg) scale(0.9);
+    opacity: 0.2;
+  }
+}
+
+.animate-tribulation-rune {
+  animation: tribulationRuneFloat 4.5s ease-in-out infinite alternate;
+}
+
+/* ===================================================================== */
+/* PHI THĂNG TIÊN GIỚI (CELESTIAL ASCENSION) RADIANT LIGHT ANIMATIONS   */
+/* For highest realm achieved in c2_climax                               */
+/* ===================================================================== */
+
+/* 1. Character Ethereal Floating / Levitation */
+@keyframes ascensionLevitate {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    filter: drop-shadow(0 0 30px rgba(251, 191, 36, 0.85)) drop-shadow(0 0 55px rgba(244, 114, 182, 0.65));
+  }
+  50% {
+    transform: translateY(-16px) scale(1.1);
+    filter: drop-shadow(0 0 50px rgba(254, 240, 138, 1)) drop-shadow(0 0 85px rgba(236, 72, 153, 0.95)) drop-shadow(0 0 110px rgba(192, 132, 252, 0.8));
+  }
+}
+
+.animate-ascension-levitate {
+  animation: ascensionLevitate 3.2s ease-in-out infinite;
+}
+
+/* 2. Rotating Radial Light Rays Burst (Tia sáng hào quang tỏa ra 360 độ) */
+@keyframes ascensionRaysSpin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.animate-ascension-rays {
+  animation: ascensionRaysSpin 24s linear infinite;
+}
+
+.ascension-rays-bg {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(254, 240, 138, 0.5) 0deg 10deg,
+    transparent 10deg 20deg,
+    rgba(244, 114, 182, 0.4) 20deg 30deg,
+    transparent 30deg 40deg,
+    rgba(192, 132, 252, 0.45) 40deg 50deg,
+    transparent 50deg 60deg
+  );
+}
+
+/* 3. Pulsating Radiant Light Glow from Character Center */
+@keyframes ascensionLightPulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0.65;
+    filter: blur(25px);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.45);
+    opacity: 1;
+    filter: blur(40px);
+  }
+}
+
+.animate-ascension-pulse {
+  animation: ascensionLightPulse 2.8s ease-in-out infinite;
+}
+
+/* 4. Expanding Celestial Halo Ring radiating outwards */
+@keyframes ascensionHaloExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0.95;
+    border-color: rgba(254, 240, 138, 0.9);
+  }
+  50% {
+    opacity: 0.7;
+    border-color: rgba(244, 114, 182, 0.75);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.2);
+    opacity: 0;
+    border-color: rgba(192, 132, 252, 0.3);
+  }
+}
+
+.animate-ascension-halo-1 {
+  animation: ascensionHaloExpand 3s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+}
+.animate-ascension-halo-2 {
+  animation: ascensionHaloExpand 3s cubic-bezier(0.1, 0.8, 0.3, 1) infinite 1.5s;
+}
+
+/* 5. Ascending Heavenly Spiritual Beam */
+@keyframes ascensionPillarBeam {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scaleX(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scaleX(1.3);
+    filter: drop-shadow(0 0 35px rgba(254, 240, 138, 0.9)) drop-shadow(0 0 65px rgba(236, 72, 153, 0.85));
+  }
+}
+
+.animate-ascension-beam {
+  animation: ascensionPillarBeam 2.5s ease-in-out infinite;
+}
+
+/* ===================================================================== */
+/* CHAPTER INTRODUCTION TITLE SUBTLE FLOATING ANIMATION                  */
+/* ===================================================================== */
+@keyframes chapterTitleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-chapter-float {
+  animation: chapterTitleFloat 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ===================================================================== */
+/* REALM BREAKTHROUGH: SCREEN FADE-TO-WHITE TRANSITION                   */
+/* ===================================================================== */
+@keyframes realmFadeToWhite {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.96;
+  }
+  36% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-realm-fade-white {
+  animation: realmFadeToWhite 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity;
+}
+
+/* ===================================================================== */
+/* HEART SYSTEM: LOW-HEALTH HEARTBEAT & DAMAGE SHAKE ANIMATIONS          */
+/* ===================================================================== */
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.85));
+  }
+  15% {
+    transform: scale(1.24);
+    filter: drop-shadow(0 0 12px rgba(244, 63, 94, 1));
+  }
+  28% {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 7px rgba(239, 68, 68, 0.85));
+  }
+  42% {
+    transform: scale(1.17);
+    filter: drop-shadow(0 0 11px rgba(244, 63, 94, 0.95));
+  }
+  65% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.85));
+  }
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.25s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+@keyframes heartShake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  15% {
+    transform: translate3d(-5px, -1px, 0) rotate(-4deg);
+  }
+  30% {
+    transform: translate3d(5px, 1px, 0) rotate(4deg);
+  }
+  45% {
+    transform: translate3d(-4px, 1px, 0) rotate(-3deg);
+  }
+  60% {
+    transform: translate3d(4px, -1px, 0) rotate(2.5deg);
+  }
+  75% {
+    transform: translate3d(-2px, 0, 0) rotate(-1.5deg);
+  }
+  90% {
+    transform: translate3d(2px, 0, 0) rotate(1deg);
+  }
+}
+
+.animate-heart-shake {
+  animation: heartShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  will-change: transform;
+}
+
+/* ===================================================================== */
+/* TREASURE SELECTION: MYSTICAL PALE-GOLD GLOW AURA                      */
+/* ===================================================================== */
+@keyframes treasureGoldAura {
+  0%, 100% {
+    box-shadow:
+      0 0 12px rgba(254, 240, 138, 0.18),
+      0 0 26px rgba(251, 191, 36, 0.12),
+      inset 0 0 10px rgba(254, 249, 195, 0.05);
+  }
+  50% {
+    box-shadow:
+      0 0 22px rgba(254, 240, 138, 0.36),
+      0 0 42px rgba(251, 191, 36, 0.2),
+      inset 0 0 14px rgba(254, 249, 195, 0.1);
+  }
+}
+
+.treasure-gold-glow {
+  animation: treasureGoldAura 3.4s ease-in-out infinite;
+}
+
+.treasure-gold-glow:hover,
+.treasure-gold-glow-active {
+  animation: none;
+  box-shadow:
+    0 0 24px rgba(254, 240, 138, 0.45),
+    0 0 48px rgba(251, 191, 36, 0.26),
+    inset 0 0 16px rgba(254, 249, 195, 0.14);
+}
