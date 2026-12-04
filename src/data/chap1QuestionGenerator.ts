@@ -150,50 +150,112 @@ export function generateChap1QuestionForStage(n: number): Question {
     }
 
     case 5: {
-      tag = 'Tổng/Hiệu số hữu tỉ';
+      tag = 'Quan hệ thuộc tập hợp';
       emoji = '🧮';
-      const den = rand(2, 8);
-      let num1 = rand(-7, 7);
-      while (num1 === 0) num1 = rand(-7, 7);
-      let num2 = rand(-7, 7);
-      while (num2 === 0) num2 = rand(-7, 7);
-      const isAdd = rand(0, 1) === 1;
-      const resNum = isAdd ? num1 + num2 : num1 - num2;
-      const opStr = isAdd ? '+' : '-';
-      prompt = `Thực hiện phép tính:\n$${formatFrac(num1, den)} ${opStr} ${formatFrac(num2, den)}$`;
-      correct = `$${formatFrac(resNum, den)}$`;
-      distractors = [
-        `$${formatFrac(resNum + 2, den)}$`,
-        `$${formatFrac(resNum - 2, den)}$`,
-        `$${formatFrac(num1 + num2, den * 2)}$`,
-      ];
+      const variant = rand(1, 4);
+
+      if (variant === 1) {
+        const val = -rand(2, 15);
+        prompt = `Cho số $${val}$. Khẳng định nào sau đây là đúng?`;
+        correct = `$${val} \\in \\mathbb{Z}$`;
+        distractors = [
+          `$${val} \\in \\mathbb{N}$`,
+          `$${val} \\notin \\mathbb{Q}$`,
+          `$${val} \\notin \\mathbb{R}$`,
+        ];
+      } else if (variant === 2) {
+        const fracs: [number, number][] = [
+          [-3, 4],
+          [5, 2],
+          [-7, 3],
+          [2, 5],
+          [-5, 6],
+          [7, 4],
+        ];
+        const [a, b] = fracs[rand(0, fracs.length - 1)];
+        const fracStr = formatFrac(a, b);
+        prompt = `Cho số $${fracStr}$. Khẳng định nào sau đây là đúng?`;
+        correct = `$${fracStr} \\in \\mathbb{Q}$`;
+        distractors = [
+          `$${fracStr} \\in \\mathbb{Z}$`,
+          `$${fracStr} \\in \\mathbb{N}$`,
+          `$${fracStr} \\notin \\mathbb{R}$`,
+        ];
+      } else if (variant === 3) {
+        const irrationals = [2, 3, 5, 7, 11, 13];
+        const k = irrationals[rand(0, irrationals.length - 1)];
+        prompt = `Cho số $\\sqrt{${k}}$. Khẳng định nào sau đây là đúng?`;
+        correct = `$\\sqrt{${k}} \\in \\mathbb{R}$`;
+        distractors = [
+          `$\\sqrt{${k}} \\in \\mathbb{Q}$`,
+          `$\\sqrt{${k}} \\in \\mathbb{Z}$`,
+          `$\\sqrt{${k}} \\notin \\mathbb{R}$`,
+        ];
+      } else {
+        const val = rand(1, 20);
+        prompt = `Cho số $${val}$. Khẳng định nào sau đây là đúng?`;
+        correct = `$${val} \\in \\mathbb{N}$`;
+        distractors = [
+          `$${val} \\notin \\mathbb{N}$`,
+          `$${val} \\notin \\mathbb{Z}$`,
+          `$${val} \\notin \\mathbb{Q}$`,
+        ];
+      }
       break;
     }
 
     case 6: {
-      tag = 'Tích/Thương số hữu tỉ';
-      emoji = '✖️';
-      const a1 = rand(1, 5);
-      const b1 = rand(2, 6);
-      const a2 = rand(1, 5);
-      const b2 = rand(2, 6);
-      const isMul = rand(0, 1) === 1;
-      if (isMul) {
-        prompt = `Thực hiện phép tính:\n$${formatFrac(a1, b1)} \\cdot ${formatFrac(a2, b2)}$`;
-        correct = `$${formatFrac(a1 * a2, b1 * b2)}$`;
-        distractors = [
-          `$${formatFrac(a1 * b2, b1 * a2)}$`,
-          `$${formatFrac(a1 + a2, b1 + b2)}$`,
-          `$${formatFrac(a1 * a2, b1 + b2)}$`,
-        ];
+      tag = 'Số thập phân hữu hạn · vô hạn';
+      emoji = '♾️';
+      const finiteDecimals = shuffle([
+        '$1{,}25$',
+        '$-0{,}75$',
+        '$3{,}4$',
+        '$2{,}125$',
+        '$-4{,}6$',
+        '$0{,}8$',
+      ]);
+      const infiniteDecimals = shuffle([
+        '$0{,}333\\ldots$',
+        '$1{,}(6)$',
+        '$-2{,}141414\\ldots$',
+        '$0{,}(27)$',
+        '$3{,}1415926\\ldots$',
+        '$1{,}4142135\\ldots$',
+      ]);
+      const finiteFracs = shuffle([
+        '$\\dfrac{3}{4}$',
+        '$\\dfrac{7}{8}$',
+        '$\\dfrac{9}{20}$',
+        '$\\dfrac{11}{25}$',
+        '$\\dfrac{3}{5}$',
+      ]);
+      const infiniteFracs = shuffle([
+        '$\\dfrac{1}{3}$',
+        '$\\dfrac{5}{6}$',
+        '$\\dfrac{2}{7}$',
+        '$\\dfrac{4}{9}$',
+        '$\\dfrac{5}{11}$',
+        '$\\dfrac{7}{12}$',
+      ]);
+
+      const variant = rand(1, 4);
+      if (variant === 1) {
+        prompt = 'Trong các số sau, số nào là số thập phân hữu hạn?';
+        correct = finiteDecimals[0];
+        distractors = infiniteDecimals.slice(0, 3);
+      } else if (variant === 2) {
+        prompt = 'Trong các số sau, số nào là số thập phân vô hạn?';
+        correct = infiniteDecimals[0];
+        distractors = finiteDecimals.slice(0, 3);
+      } else if (variant === 3) {
+        prompt = 'Phân số nào sau đây viết được dưới dạng số thập phân hữu hạn?';
+        correct = finiteFracs[0];
+        distractors = infiniteFracs.slice(0, 3);
       } else {
-        prompt = `Thực hiện phép tính:\n$${formatFrac(a1, b1)} : ${formatFrac(a2, b2)}$`;
-        correct = `$${formatFrac(a1 * b2, b1 * a2)}$`;
-        distractors = [
-          `$${formatFrac(a1 * a2, b1 * b2)}$`,
-          `$${formatFrac(a1 * b2, b1 + b2)}$`,
-          `$${formatFrac(b1 * a2, a1 * b2)}$`,
-        ];
+        prompt = 'Phân số nào sau đây viết được dưới dạng số thập phân vô hạn?';
+        correct = infiniteFracs[0];
+        distractors = finiteFracs.slice(0, 3);
       }
       break;
     }
